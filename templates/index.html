@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Analyzer{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">EMAIL SECURITY ASSISTANT</div>
+  <h1>Spot suspicious emails<br><span>before you trust them.</span></h1>
+  <p>Paste an email to check for common phishing and scam warning signs. Your text is analyzed locally by this demo app and saved in its local history database.</p>
+</section>
+
+<div class="layout">
+  <section class="panel">
+    <div class="panel-heading">
+      <div><h2>Email analyzer</h2><p>Enter the subject and message below.</p></div>
+      <span class="status-dot">READY</span>
+    </div>
+    <form method="POST" action="{{ url_for('index') }}">
+      <label for="subject">Email subject <span>(optional)</span></label>
+      <input id="subject" name="subject" type="text" maxlength="250" placeholder="e.g. Verify your account" value="{{ subject }}">
+      <label for="email_text">Email message</label>
+      <textarea id="email_text" name="email_text" rows="10" maxlength="5000" required placeholder="Paste the email content here...">{{ email_text }}</textarea>
+      <div class="form-foot"><small>Do not enter passwords, OTPs, or confidential information.</small><button type="submit">Analyze email <span>→</span></button></div>
+    </form>
+  </section>
+
+  <aside class="side-note">
+    <div class="shield">✓</div>
+    <h3>What we check</h3>
+    <ul>
+      <li>Urgent or threatening language</li>
+      <li>Requests for passwords or bank details</li>
+      <li>Unexpected prizes and payment demands</li>
+      <li>Basic suspicious URL patterns</li>
+    </ul>
+    <div class="privacy-note"><strong>Privacy note</strong><br>Submitted text is stored in this app's local SQLite history. Use sample emails for demonstrations.</div>
+  </aside>
+</div>
+
+{% if result %}
+<section class="result-card {{ 'high' if result.risk_score >= 55 else ('medium' if result.risk_score >= 25 else 'low') }}">
+  <div class="result-top">
+    <div><div class="eyebrow">ANALYSIS COMPLETE</div><h2>{{ result.label }}</h2></div>
+    <div class="score"><strong>{{ result.risk_score }}</strong><span>/ 100 risk score</span></div>
+  </div>
+  <div class="meter"><div style="width: {{ result.risk_score }}%"></div></div>
+  <h3>Why was this result given?</h3>
+  <ul class="reasons">
+    {% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}
+  </ul>
+  <p class="disclaimer">{{ result.summary }}</p>
+</section>
+{% endif %}
+{% endblock %}

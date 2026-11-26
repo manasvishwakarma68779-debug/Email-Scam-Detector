@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">ABOUT THE PROJECT</div><h1>Simple checks.<br><span>Safer decisions.</span></h1><p>MailGuard is a student-friendly demonstration of email safety screening using Python and Flask.</p></section>
+<section class="panel about-grid">
+  <div><h3>Project objective</h3><p>Help users notice common warning signs in suspicious emails and understand why a message may deserve extra caution.</p></div>
+  <div><h3>How it works</h3><p>The app checks the text for known scam patterns and gives a transparent score with explanations. It does not contact external services or open links.</p></div>
+  <div><h3>Important limitation</h3><p>This starter is rule-based, not a validated AI classifier. Attackers can change wording, and legitimate emails can contain urgent language. Always verify independently.</p></div>
+</section>
+{% endblock %}

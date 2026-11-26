@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Analysis detail{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">SAVED ANALYSIS</div><h1>{{ row.subject or 'Email without subject' }}</h1><p>{{ row.created_at }}</p></section>
+<section class="result-card {{ 'high' if result.risk_score >= 55 else ('medium' if result.risk_score >= 25 else 'low') }}">
+  <div class="result-top"><div><div class="eyebrow">RESULT</div><h2>{{ result.label }}</h2></div><div class="score"><strong>{{ result.risk_score }}</strong><span>/ 100 risk score</span></div></div>
+  <div class="meter"><div style="width: {{ result.risk_score }}%"></div></div>
+  <h3>Reasons</h3><ul class="reasons">{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+  <p class="disclaimer">A lower score does not guarantee that an email is safe. Verify through official channels.</p>
+</section>
+<section class="panel email-preview"><h3>Saved email text</h3><pre>{{ row.email_text }}</pre></section>
+<a class="back-link" href="{{ url_for('history') }}">← Back to history</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+SAFE-LOOKING SAMPLE (still verify sender):
+Subject: Your monthly newsletter
+Hello, here are this month's product updates. Visit our official website by typing its address into your browser.
+
+SUSPICIOUS SAMPLE:
+Subject: Urgent account verification
+Dear customer, your account will be suspended immediately. Verify now and provide your password and bank details at http://192.0.2.10/verify
+
+PRIZE SCAM SAMPLE:
+Subject: Congratulations, you have won!
+You have won a cash prize. Claim your prize now by paying a processing fee using a gift card.
